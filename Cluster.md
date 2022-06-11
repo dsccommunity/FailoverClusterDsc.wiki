@@ -4,18 +4,19 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Name** | Key | String | Name of the Cluster | |
-| **StaticIPAddress** | Write | String | StaticIPAddress of the Cluster | |
-| **DomainAdministratorCredential** | Write | PSCredential | Credential to create the cluster | |
+| **Name** | Key | String | Name of the failover cluster. | |
+| **StaticIPAddress** | Write | String | The static IP address of the failover cluster. If this is not specified then the IP address will be assigned from a DHCP. | |
+| **DomainAdministratorCredential** | Write | PSCredential | Credential used to create the failover cluster in Active Directory. If this is not specified then the cluster computer object must have been prestaged as per the [documentation](https://docs.microsoft.com/en-us/windows-server/failover-clustering/prestage-cluster-adds). If `PsDscRunAsCredential` is used, then that account must have been granted Full Control over the Cluster Name Object in Active Directory. Otherwise the Computer Account must have been granted Full Control over the Cluster Name Object in Active Directory. | |
 | **IgnoreNetwork** | Write | StringArray[] | One or more networks to ignore when creating the cluster. Only networks using Static IP can be ignored, networks that are assigned an IP address through DHCP cannot be ignored, and are added for cluster communication. To remove networks assigned an IP address through DHCP use the resource ClusterNetwork to change the role of the network. This parameter is only used during the creation of the cluster and is not monitored after. | |
-| **KeepDownedNodesInCluster** | Write | Boolean | Remove nodes in down state from cluster. | |
+| **KeepDownedNodesInCluster** | Write | Boolean | Switch controlling whether or not to evict cluster nodes in a down state from the cluster. Default value is `$false`. | |
 
 ## Description
 
-Used to configure a failover cluster. If the cluster does not exist, it will be
-created in the domain and the static IP address will be assigned to the cluster.
-When the cluster exist (either it was created or already existed), it will add
-the target node ($env:COMPUTERNAME) to the cluster.
+Used to configure a failover cluster. Ensures that a group of machines form a
+cluster. If the cluster does not exist, it will be created in the domain and
+the static IP address will be assigned to the cluster. When the cluster exist
+(either it was created or already existed), it will add the target node
+(`$env:COMPUTERNAME`) to the cluster.
 
 ## Requirements
 

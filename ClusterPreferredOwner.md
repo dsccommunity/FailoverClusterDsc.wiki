@@ -7,8 +7,8 @@
 | **ClusterGroup** | Key | String | Name of the cluster group. | |
 | **ClusterName** | Key | String | Name of the cluster. | |
 | **Nodes** | Required | StringArray[] | The nodes to set as owners. | |
-| **ClusterResources** | Write | StringArray[] | he resources to set preferred owners on. | |
-| **Ensure** | Write | String | If the preferred owners should be present or absent. Default value is 'Present'. | `Present`, `Absent` |
+| **ClusterResources** | Write | StringArray[] | The resources to set preferred owners on. | |
+| **Ensure** | Write | String | If the preferred owners should be present or absent. Default value is `'Present'`. | `Present`, `Absent` |
 
 ## Description
 

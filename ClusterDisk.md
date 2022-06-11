@@ -5,7 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Number** | Key | String | The disk number of the cluster disk. | |
-| **Ensure** | Write | String | Define if the cluster disk should be added (Present) or removed (Absent). Default value is 'Present'. | `Present`, `Absent` |
+| **Ensure** | Write | String | Define if the cluster disk should be added (Present) or removed (Absent). Default value is `'Present'`. | `Present`, `Absent` |
 | **Label** | Write | String | The disk label that should be assigned to the disk on the Failover Cluster disk resource. | |
 
 ## Description

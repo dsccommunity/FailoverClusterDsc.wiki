@@ -4,10 +4,10 @@
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be 'Yes'. | `Yes` |
-| **Type** | Write | String | Quorum type to use. Can be set to either NodeMajority, NodeAndDiskMajority, NodeAndFileShareMajority, NodeAndCloudMajority or DiskOnly. | `NodeMajority`, `NodeAndDiskMajority`, `NodeAndFileShareMajority`, `NodeAndCloudMajority`, `DiskOnly` |
-| **Resource** | Write | String | The name of the disk, file share or Azure storage account resource to use as witness. This parameter is optional if the quorum type is set to NodeMajority. | |
-| **StorageAccountAccessKey** | Write | String | The access key of the Azure storage account to use as witness. This parameter is required if the quorum type is set to NodeAndCloudMajority. The key is currently not updated if the resource is already set. | |
+| **IsSingleInstance** | Key | String | Specifies the resource is a single instance, the value must be `'Yes'`. | `Yes` |
+| **Type** | Write | String | Quorum type to use. | `NodeMajority`, `NodeAndDiskMajority`, `NodeAndFileShareMajority`, `NodeAndCloudMajority`, `DiskOnly` |
+| **Resource** | Write | String | The name of the disk, file share or Azure storage account resource to use as witness. This parameter is optional if the quorum type is set to `'NodeMajority'`. | |
+| **StorageAccountAccessKey** | Write | String | The access key of the Azure storage account to use as witness. This parameter is required if the quorum type is set to `'NodeAndCloudMajority'`. **NOTE!** The key is currently not updated if the resource is already set. | |
 
 ## Description
 
