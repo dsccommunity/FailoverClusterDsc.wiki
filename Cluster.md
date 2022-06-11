@@ -8,6 +8,7 @@
 | **StaticIPAddress** | Write | String | StaticIPAddress of the Cluster | |
 | **DomainAdministratorCredential** | Write | PSCredential | Credential to create the cluster | |
 | **IgnoreNetwork** | Write | StringArray[] | One or more networks to ignore when creating the cluster. Only networks using Static IP can be ignored, networks that are assigned an IP address through DHCP cannot be ignored, and are added for cluster communication. To remove networks assigned an IP address through DHCP use the resource ClusterNetwork to change the role of the network. This parameter is only used during the creation of the cluster and is not monitored after. | |
+| **KeepDownedNodesInCluster** | Write | Boolean | Remove nodes in down state from cluster. | |
 
 ## Description
 
@@ -461,6 +462,64 @@ Configuration Cluster_JoinAdditionalNodeToFailoverClusterWithDHCPConfig
         {
             Name                          = 'Cluster01'
             DomainAdministratorCredential = $ActiveDirectoryAdministratorCredential
+            DependsOn                     = '[WaitForCluster]WaitForCluster'
+        }
+    }
+}
+```
+
+### Example 7
+
+This example shows how to add an additional node to the failover cluster without evicting cluster nodes in a down state.
+
+```powershell
+Configuration Cluster_JoinAdditionalNodeToFailoverClusterConfigAndDontEvictDownedNodes
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [PSCredential]
+        $ActiveDirectoryAdministratorCredential
+    )
+
+    Import-DscResource -ModuleName FailoverClusterDsc
+
+    Node localhost
+    {
+        WindowsFeature AddFailoverFeature
+        {
+            Ensure = 'Present'
+            Name   = 'Failover-clustering'
+        }
+
+        WindowsFeature AddRemoteServerAdministrationToolsClusteringPowerShellFeature
+        {
+            Ensure    = 'Present'
+            Name      = 'RSAT-Clustering-PowerShell'
+            DependsOn = '[WindowsFeature]AddFailoverFeature'
+        }
+
+        WindowsFeature AddRemoteServerAdministrationToolsClusteringCmdInterfaceFeature
+        {
+            Ensure    = 'Present'
+            Name      = 'RSAT-Clustering-CmdInterface'
+            DependsOn = '[WindowsFeature]AddRemoteServerAdministrationToolsClusteringPowerShellFeature'
+        }
+
+        WaitForCluster WaitForCluster
+        {
+            Name             = 'Cluster01'
+            RetryIntervalSec = 10
+            RetryCount       = 60
+            DependsOn        = '[WindowsFeature]AddRemoteServerAdministrationToolsClusteringCmdInterfaceFeature'
+        }
+
+        Cluster JoinSecondNodeToCluster
+        {
+            Name                          = 'Cluster01'
+            StaticIPAddress               = '192.168.100.20/24'
+            DomainAdministratorCredential = $ActiveDirectoryAdministratorCredential
+            KeepDownedNodesInCluster      = $True
             DependsOn                     = '[WaitForCluster]WaitForCluster'
         }
     }
