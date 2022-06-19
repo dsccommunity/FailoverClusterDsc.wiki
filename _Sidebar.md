@@ -2,6 +2,7 @@
  
 - [Cluster](Cluster)
 - [ClusterDisk](ClusterDisk)
+- [ClusterIPAddress](ClusterIPAddress)
 - [ClusterNetwork](ClusterNetwork)
 - [ClusterPreferredOwner](ClusterPreferredOwner)
 - [ClusterProperty](ClusterProperty)
