@@ -1,5 +1,3 @@
-# ClusterDisk
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -81,4 +79,5 @@ Configuration ClusterDisk_RemoveClusterDiskConfig
     }
 }
 ```
+
 

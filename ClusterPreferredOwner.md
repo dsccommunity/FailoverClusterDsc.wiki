@@ -1,5 +1,3 @@
-# ClusterPreferredOwner
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -97,4 +95,5 @@ Configuration ClusterPreferredOwner_RemovePreferredOwnerConfig
     }
 }
 ```
+
 

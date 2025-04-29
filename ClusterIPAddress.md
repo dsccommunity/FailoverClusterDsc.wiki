@@ -1,11 +1,9 @@
-# ClusterIPAddress
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **IPAddress** | Key | String | IP address to add or remove from the Failover Cluster | |
 | **AddressMask** | Key | String | The address mask for the IP address in the format '255.255.255.0'. | |
+| **IPAddress** | Key | String | IP address to add or remove from the Failover Cluster | |
 | **Ensure** | Write | String | Enforce whether the IP address is present or absent from the Failover Cluster | `Present`, `Absent` |
 
 ## Description
@@ -81,4 +79,5 @@ Configuration ClusterIPAddress_RemoveClusterIPAddress
     }
 }
 ```
+
 

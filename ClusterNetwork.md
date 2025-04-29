@@ -1,14 +1,12 @@
-# ClusterNetwork
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Address** | Key | String | The address for the cluster network in the format `'10.0.0.0'`. | |
 | **AddressMask** | Key | String | The address mask for the cluster network in the format `'255.255.255.0'`. | |
+| **Metric** | Write | String | The metric number for the cluster network. If the cluster network metric number is not in desired state it will be changed to match this metric number. | |
 | **Name** | Write | String | The name of the cluster network. If the cluster network name is not in desired state it will be renamed to match this name. | |
 | **Role** | Write | String | The role of the cluster network. If the cluster network role is not in desired state it will change to match this role. | `0`, `1`, `3` |
-| **Metric** | Write | String | The metric number for the cluster network. If the cluster network metric number is not in desired state it will be changed to match this metric number. | |
 
 ## Description
 
@@ -77,4 +75,5 @@ Configuration ClusterNetwork_ChangeClusterNetworkConfig
     }
 }
 ```
+
 

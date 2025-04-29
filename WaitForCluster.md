@@ -1,12 +1,10 @@
-# WaitForCluster
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Name** | Key | String | Name of the cluster to wait for. | |
-| **RetryIntervalSec** | Write | UInt64 | Interval to check for cluster existence. Default values is `10` (seconds). | |
 | **RetryCount** | Write | UInt32 | Maximum number of retries to check for cluster existence. Default value is `50` (retries). | |
+| **RetryIntervalSec** | Write | UInt64 | Interval to check for cluster existence. Default values is `10` (seconds). | |
 
 ## Description
 
@@ -78,4 +76,5 @@ Configuration WaitForCluster_WaitForFailoverClusterToBePresentConfig
     }
 }
 ```
+
 

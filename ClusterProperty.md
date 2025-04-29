@@ -1,5 +1,3 @@
-# ClusterProperty
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
@@ -62,4 +60,5 @@ Configuration ClusterProperty_SetClusterPropertiesConfig
     }
 }
 ```
+
 
