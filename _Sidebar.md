@@ -1,5 +1,7 @@
-# FailoverClusterDsc Module
- 
+﻿[Home](Home)
+
+### Resources
+
 - [Cluster](Cluster)
 - [ClusterDisk](ClusterDisk)
 - [ClusterIPAddress](ClusterIPAddress)
@@ -7,5 +9,4 @@
 - [ClusterPreferredOwner](ClusterPreferredOwner)
 - [ClusterProperty](ClusterProperty)
 - [ClusterQuorum](ClusterQuorum)
-- [Home](Home)
 - [WaitForCluster](WaitForCluster)
