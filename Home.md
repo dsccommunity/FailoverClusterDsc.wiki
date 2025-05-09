@@ -1,6 +1,6 @@
 # Welcome to the FailoverClusterDsc wiki
 
-<sup>*FailoverClusterDsc v2.1.1-preview0003*</sup>
+<sup>*FailoverClusterDsc v2.2.0-preview0001*</sup>
 
 Here you will find all the information you need to make use of the FailoverClusterDsc
 DSC resources in the latest release. This includes details of the resources
